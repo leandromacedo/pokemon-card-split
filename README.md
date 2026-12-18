@@ -9,3 +9,10 @@ Tap a card to mark it as added to the collection later. Marks stay in that brows
 The split, card lists and weights follow the original `pokemon-card-split.html` (checklists: [t206cards.com](https://t206cards.com/checklists/pokemon-base-set/)). Card pictures come from the [Pokémon TCG API](https://pokemontcg.io).
 
 ![Preview](preview.png)
+
+## Mobile images
+
+One tall phone-width image per group, 1080 × 14076, with the group's full 114-card list grouped by set:
+
+- [Group A — mobile image](mobile/group-a.jpg)
+- [Group B — mobile image](mobile/group-b.jpg)
