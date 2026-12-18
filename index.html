@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex">
-<title>Pokémon card split</title>
-<meta name="claude:search" content="A proposed two-way split of a 228-card Pokémon card collection (Base Set, Jungle, Fossil) into two balanced groups of 114 cards. Viewers compare the two groups, browse every card by set, number and rarity, and tap cards that were added to the collection later so they are left out of the split. Blue and orange group panels with a segmented weight bar for each group. Fair division, card split, collection divider.">
+<title>Divisão das cartas Pokémon</title>
+<meta name="claude:search" content="Uma proposta de divisão de uma coleção de 228 cartas Pokémon (Base Set, Jungle e Fossil) em dois grupos equilibrados de 114 cartas. Dá para comparar os dois grupos, ver todas as cartas por coleção, número e raridade e marcar as cartas que foram adicionadas à coleção depois, para que fiquem de fora da divisão. Painéis azul e laranja para os grupos, com uma barra de peso segmentada para cada grupo. Divisão justa, partilha de cartas, divisor de coleção.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: binder-page feel. Cool neutral ground, two group colours (blue A, orange B) carry identity; rarity uses the printed symbols ● ◆ ★. Bars show relative weight only. Summary first, then counts table, then every card as a tile. */
+/* Plan: binder-page feel. Cool neutral ground, two group colours (blue A, orange B) carry identity; rarity uses the printed symbols ● ◆ ★. Bars show relative weight only. Every card as a tile first, then the group weights, then the counts table. */
 :root{--bg:#f2f4f8;--surface:#fff;--ink:#161a22;--ink-2:#5a6373;--line:#dde2ea;--a:#257de0;--b:#f47230;
 --display:"Archivo","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1217;--surface:#191c22;--ink:#eceef2;--ink-2:#9aa3b2;--line:#2c313b;--a:#338ced;--b:#e76624}}
@@ -41,85 +41,14 @@ button{font:inherit;color:inherit}
 .steps li::before{content:counter(s);position:absolute;left:14px;top:12px;font:800 20px/1.2 var(--display)}
 </style>
 <header class="top">
-  <h1>Pokémon card split</h1>
-  <p>Base Set, Jungle and Fossil, 228 cards, divided into two balanced groups of 114. Charizard outweighs every other card by a wide margin, so the group without it gets most of the other big holos.</p>
+  <h1>Divisão das cartas Pokémon</h1>
+  <p>Base Set, Jungle e Fossil: 228 cartas divididas em dois grupos equilibrados de 114. Charizard tem muito mais peso que qualquer outra carta, então o grupo que fica sem ela recebe a maior parte dos outros holos grandes.</p>
   <ol class="steps">
-    <li>Pick Group A or Group B. The other group goes to the other person.</li>
-    <li>Tap every card that was added to the collection later, after you stopped collecting together.</li>
-    <li>Cards marked that way stay with whoever added them and do not count in the split.</li>
+    <li>Escolha o Grupo A ou o Grupo B. O outro grupo fica para a outra pessoa.</li>
+    <li>Toque em cada carta que foi adicionada à coleção depois que vocês pararam de colecionar juntos.</li>
+    <li>As cartas marcadas assim ficam com quem as adicionou e não entram na divisão.</li>
   </ol>
 </header>
-
-<style>
-.sum{display:flex;flex-direction:column;gap:18px}
-.gbar{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px}
-.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
-.ghead h3{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
-.sw{width:12px;height:12px;border-radius:3px;background:var(--g);display:inline-block;flex:none}
-.bar{display:flex;gap:2px;height:30px;margin-top:22px;position:relative}
-.seg{background:var(--g);height:100%;position:relative;min-width:1px;border:0;padding:0;cursor:default;flex:0 1 auto}
-.seg:first-child{border-radius:4px 0 0 4px}.seg:last-child{border-radius:0 4px 4px 0}
-.seg.rest{background:color-mix(in srgb,var(--g) 34%,var(--surface))}
-.seg:hover,.seg:focus-visible{filter:brightness(1.12)}
-.seg .lab{position:absolute;left:0;bottom:calc(100% + 3px);font:500 12px/1.2 var(--body);color:var(--ink);white-space:nowrap;pointer-events:none}
-.seg .lab.hide{display:none}
-.bigs{font-size:14px;color:var(--ink-2)}
-.gap{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:6px}
-.gap strong{font-weight:600}
-.gap .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.btn{background:var(--surface);border:1px solid var(--ink-2);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
-.btn:hover{background:var(--bg)}
-.btn[hidden]{display:none}
-#tip{position:fixed;z-index:10;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:7px;pointer-events:none;max-width:240px;display:none}
-#tip b{font-weight:600}
-#tip img{display:block;width:100px;height:auto;margin:7px auto 0;border-radius:4px}
-</style>
-<section class="sum" aria-labelledby="h-sum">
-  <h2 id="h-sum">The two groups</h2>
-  <p class="muted">Each bar shows how a group's weight is spread over its cards. The bigger the block, the rarer and more sought-after the card. The pale block at the end is all the ordinary cards together. The bars start at the same length because the groups are balanced, and a bar shrinks when cards are marked.</p>
-  <div class="gbar" data-g="A">
-    <div class="ghead"><h3><span class="sw"></span>Group A</h3><span class="muted" id="cntA"></span></div>
-    <div class="bar" id="barA" role="list" aria-label="Group A weight by card"></div>
-    <div class="bigs" id="bigA"></div>
-  </div>
-  <div class="gbar" data-g="B">
-    <div class="ghead"><h3><span class="sw"></span>Group B</h3><span class="muted" id="cntB"></span></div>
-    <div class="bar" id="barB" role="list" aria-label="Group B weight by card"></div>
-    <div class="bigs" id="bigB"></div>
-  </div>
-  <div class="gap" aria-live="polite">
-    <div id="gapLine"></div>
-    <div class="muted" id="saveNote" style="font-size:14px">Marks are kept on this device only. Use the copy button to send your list.</div>
-    <div class="acts">
-      <button class="btn" id="copyBtn" type="button" hidden>Copy the list of marked cards</button>
-      <span class="muted" id="copyMsg" style="font-size:14px;align-self:center"></span>
-    </div>
-  </div>
-  <div id="tip" role="tooltip"></div>
-</section>
-
-<style>
-.cmp{display:flex;flex-direction:column;gap:12px}
-.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:560px}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{padding:7px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{font-weight:600;font-size:13px;color:var(--ink-2)}
-thead th .sw{margin-right:6px;vertical-align:-1px}
-tr.set td{font-weight:600;background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
-tr.tier td:first-child{padding-left:30px}
-tr.all td{font-weight:600;border-bottom:0;border-top:2px solid var(--ink-2)}
-td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.sym{display:inline-block;width:1.2em;text-align:center;font-size:.85em}
-</style>
-<section class="cmp" aria-labelledby="h-cmp">
-  <h2 id="h-cmp">Same mix of sets and rarities</h2>
-  <p class="muted">Both groups get the same number of cards of each rarity in each set, give or take one. In Jungle and Fossil, where every rare exists as a holo and a non-holo card, each group gets one version of every Pokémon.</p>
-  <div class="tw"><table>
-    <thead><tr><th>Set and rarity</th><th><span class="sw" data-g="A"></span>Group A cards</th><th><span class="sw" data-g="B"></span>Group B cards</th></tr></thead>
-    <tbody id="cmpBody"></tbody>
-  </table></div>
-</section>
 
 <style>
 .cards{display:flex;flex-direction:column;gap:14px}
@@ -149,23 +78,95 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .tile[aria-pressed="true"] .nm{text-decoration:line-through}
 .tile[aria-pressed="true"] .shot img{opacity:.4;filter:grayscale(.45)}
 .tile[aria-pressed="true"] .body{opacity:.5}
-.tile[aria-pressed="true"]::after{content:"added later";position:absolute;right:6px;top:6px;font-size:11px;font-weight:600;background:var(--ink);color:var(--surface);padding:0 5px;border-radius:4px}
+.tile[aria-pressed="true"]::after{content:"adicionada depois";position:absolute;right:6px;top:6px;font-size:11px;font-weight:600;background:var(--ink);color:var(--surface);padding:0 5px;border-radius:4px}
 </style>
 <section class="cards" aria-labelledby="h-cards">
-  <h2 id="h-cards">Every card</h2>
+  <h2 id="h-cards">Todas as cartas</h2>
   <div class="ctl">
-    <div class="segc" role="group" aria-label="Sort cards">
-      <button type="button" id="sortNum" aria-pressed="true">By card number</button>
-      <button type="button" id="sortVal" aria-pressed="false">Most sought-after first</button>
+    <div class="segc" role="group" aria-label="Ordenar cartas">
+      <button type="button" id="sortNum" aria-pressed="true">Por número da carta</button>
+      <button type="button" id="sortVal" aria-pressed="false">Mais procuradas primeiro</button>
     </div>
-    <div class="legend"><span><span class="sym">●</span>Common</span><span><span class="sym">◆</span>Uncommon</span><span><span class="sym">★</span>Rare</span><span><span class="sym">★</span>Holo, tinted tile</span></div>
+    <div class="legend"><span><span class="sym">●</span>Comum</span><span><span class="sym">◆</span>Incomum</span><span><span class="sym">★</span>Rara</span><span><span class="sym">★</span>Holo, fundo colorido</span></div>
   </div>
-  <p class="muted" style="font-size:14.5px">Numbers are the ones printed at the bottom right of each card, so you can sort the binder straight from this list. Tap a card to mark it as added later, and tap again to undo.</p>
+  <p class="muted" style="font-size:14.5px">Os números são os impressos no canto inferior direito de cada carta, para você ordenar o binder direto por esta lista. Toque em uma carta para marcá-la como adicionada depois e toque de novo para desfazer.</p>
   <div class="cols">
-    <div class="panel" data-g="A"><h3><span class="sw"></span>Group A</h3><div id="listA"></div></div>
-    <div class="panel" data-g="B"><h3><span class="sw"></span>Group B</h3><div id="listB"></div></div>
+    <div class="panel" data-g="A"><h3><span class="sw"></span>Grupo A</h3><div id="listA"></div></div>
+    <div class="panel" data-g="B"><h3><span class="sw"></span>Grupo B</h3><div id="listB"></div></div>
   </div>
 </section>
+
+<style>
+.sum{display:flex;flex-direction:column;gap:18px}
+.gbar{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.ghead h3{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:3px;background:var(--g);display:inline-block;flex:none}
+.bar{display:flex;gap:2px;height:30px;margin-top:22px;position:relative}
+.seg{background:var(--g);height:100%;position:relative;min-width:1px;border:0;padding:0;cursor:default;flex:0 1 auto}
+.seg:first-child{border-radius:4px 0 0 4px}.seg:last-child{border-radius:0 4px 4px 0}
+.seg.rest{background:color-mix(in srgb,var(--g) 34%,var(--surface))}
+.seg:hover,.seg:focus-visible{filter:brightness(1.12)}
+.seg .lab{position:absolute;left:0;bottom:calc(100% + 3px);font:500 12px/1.2 var(--body);color:var(--ink);white-space:nowrap;pointer-events:none}
+.seg .lab.hide{display:none}
+.bigs{font-size:14px;color:var(--ink-2)}
+.gap{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.gap strong{font-weight:600}
+.gap .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{background:var(--surface);border:1px solid var(--ink-2);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--bg)}
+.btn[hidden]{display:none}
+#tip{position:fixed;z-index:10;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:7px;pointer-events:none;max-width:240px;display:none}
+#tip b{font-weight:600}
+#tip img{display:block;width:100px;height:auto;margin:7px auto 0;border-radius:4px}
+</style>
+<section class="sum" aria-labelledby="h-sum">
+  <h2 id="h-sum">Os dois grupos</h2>
+  <p class="muted">Cada barra mostra como o peso do grupo se distribui entre as cartas. Quanto maior o bloco, mais rara e mais procurada é a carta. O bloco claro no final reúne todas as cartas comuns. As barras começam do mesmo tamanho porque os grupos estão equilibrados, e a barra encolhe quando se marcam cartas.</p>
+  <div class="gbar" data-g="A">
+    <div class="ghead"><h3><span class="sw"></span>Grupo A</h3><span class="muted" id="cntA"></span></div>
+    <div class="bar" id="barA" role="list" aria-label="Peso do Grupo A por carta"></div>
+    <div class="bigs" id="bigA"></div>
+  </div>
+  <div class="gbar" data-g="B">
+    <div class="ghead"><h3><span class="sw"></span>Grupo B</h3><span class="muted" id="cntB"></span></div>
+    <div class="bar" id="barB" role="list" aria-label="Peso do Grupo B por carta"></div>
+    <div class="bigs" id="bigB"></div>
+  </div>
+  <div class="gap" aria-live="polite">
+    <div id="gapLine"></div>
+    <div class="muted" id="saveNote" style="font-size:14px">As marcações ficam só neste dispositivo. Use o botão de copiar para enviar sua lista.</div>
+    <div class="acts">
+      <button class="btn" id="copyBtn" type="button" hidden>Copiar a lista das cartas marcadas</button>
+      <span class="muted" id="copyMsg" style="font-size:14px;align-self:center"></span>
+    </div>
+  </div>
+  <div id="tip" role="tooltip"></div>
+</section>
+
+<style>
+.cmp{display:flex;flex-direction:column;gap:12px}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:560px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:7px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;font-size:13px;color:var(--ink-2)}
+thead th .sw{margin-right:6px;vertical-align:-1px}
+tr.set td{font-weight:600;background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+tr.tier td:first-child{padding-left:30px}
+tr.all td{font-weight:600;border-bottom:0;border-top:2px solid var(--ink-2)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sym{display:inline-block;width:1.2em;text-align:center;font-size:.85em}
+</style>
+<section class="cmp" aria-labelledby="h-cmp">
+  <h2 id="h-cmp">A mesma mistura de coleções e raridades</h2>
+  <p class="muted">Os dois grupos recebem a mesma quantidade de cartas de cada raridade em cada coleção, com diferença de no máximo uma. Em Jungle e Fossil, onde cada rara existe em versão holo e não holo, cada grupo fica com uma versão de cada Pokémon.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Coleção e raridade</th><th><span class="sw" data-g="A"></span>Cartas do Grupo A</th><th><span class="sw" data-g="B"></span>Cartas do Grupo B</th></tr></thead>
+    <tbody id="cmpBody"></tbody>
+  </table></div>
+</section>
+
 
 <style>
 .how{display:flex;flex-direction:column;gap:10px}
@@ -173,15 +174,15 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .how li{font-size:15px}
 </style>
 <section class="how" aria-labelledby="h-how">
-  <h2 id="h-how">How the split was made</h2>
+  <h2 id="h-how">Como a divisão foi feita</h2>
   <ul>
-    <li>Every card got a weight from its rarity and from how sought-after it is among collectors today. The weights only serve to balance the two groups.</li>
-    <li>114 cards each, with the same count of every rarity in every set, give or take one. Trainers and energy cards are shared evenly.</li>
-    <li>Holo and non-holo versions of the same Jungle or Fossil Pokémon go to opposite groups.</li>
-    <li>Within those rules, the cards were arranged so both groups end up with the same total weight.</li>
-    <li>Condition and print run were not checked, so every card is treated as a standard copy.</li>
+    <li>Cada carta recebeu um peso com base na raridade e em quanto é procurada pelos colecionadores hoje. Os pesos servem apenas para equilibrar os dois grupos.</li>
+    <li>114 cartas para cada um, com a mesma quantidade de cada raridade em cada coleção, com diferença de no máximo uma. As cartas de treinador e de energia são divididas por igual.</li>
+    <li>As versões holo e não holo do mesmo Pokémon de Jungle ou Fossil vão para grupos opostos.</li>
+    <li>Dentro dessas regras, as cartas foram organizadas para que os dois grupos fiquem com o mesmo peso total.</li>
+    <li>O estado de conservação e a tiragem não foram verificados; por isso, cada carta é tratada como um exemplar padrão.</li>
   </ul>
-  <p class="muted" style="font-size:14px">Card lists follow the standard checklists for <a href="https://t206cards.com/checklists/pokemon-base-set/">Base Set</a>, <a href="https://t206cards.com/checklists/jungle/">Jungle</a> and <a href="https://t206cards.com/checklists/fossil/">Fossil</a>. Card pictures come from the <a href="https://pokemontcg.io">Pokémon TCG API</a> and are embedded in this page as 240×330 thumbnails, so the pictures need no network connection.</p>
+  <p class="muted" style="font-size:14px">As listas seguem os checklists padrão de <a href="https://t206cards.com/checklists/pokemon-base-set/">Base Set</a>, <a href="https://t206cards.com/checklists/jungle/">Jungle</a> e <a href="https://t206cards.com/checklists/fossil/">Fossil</a>. As imagens das cartas vêm da <a href="https://pokemontcg.io">Pokémon TCG API</a> e estão embutidas nesta página como miniaturas 240×330, então as imagens não precisam de conexão com a internet.</p>
 </section>
 
 </main>
@@ -420,7 +421,11 @@ const ROWS = [
 const CARDS = ROWS.map(r => ({id:r[0], set:r[1], num:r[2], name:r[3], tier:r[4], cat:r[5], w:r[6], g:r[7]}));
 const IDS = new Set(CARDS.map(c => c.id));
 const SETS = [["Base","Base Set",102],["Jungle","Jungle",64],["Fossil","Fossil",62]];
-const TIERS = [["Holo rare","★","Holo rare"],["Rare","★","Rare"],["Uncommon","◆","Uncommon"],["Common","●","Common"]];
+const TIERS = [["Holo rare","★","Rara holo"],["Rare","★","Rara"],["Uncommon","◆","Incomum"],["Common","●","Comum"]];
+const TIER_LABEL = {"Holo rare":"Rara holo","Rare":"Rara","Uncommon":"Incomum","Common":"Comum"};
+const CAT_LABEL = {Trainer:"treinador",Energy:"energia"};
+const cardsN = n => `${n} ${n === 1 ? "carta" : "cartas"}`;
+const otherN = n => `${n} ${n === 1 ? "outra carta" : "outras cartas"}`;
 const SYM = {"Holo rare":"★","Rare":"★","Uncommon":"◆","Common":"●"};
 const KEY = "pokemon-split-marks-v1";
 const BIG = 20;
@@ -442,19 +447,20 @@ const inGroup = g => CARDS.filter(c => c.g===g && !marked(c.id));
 const setName = s => SETS.find(x => x[0]===s)[1];
 const setSize = s => SETS.find(x => x[0]===s)[2];
 const kind = c => (twins[c.set+c.name]||[]).length===2 ? (c.tier==="Holo rare" ? "holo" : "non-holo") : (c.tier==="Holo rare" ? "holo" : "");
-const where = c => `${setName(c.set)} ${c.num}/${setSize(c.set)}${kind(c) ? ", " + kind(c) : ""}`;
+const kindName = c => kind(c) === "non-holo" ? "não holo" : kind(c);
+const where = c => `${setName(c.set)} ${c.num}/${setSize(c.set)}${kind(c) ? ", " + kindName(c) : ""}`;
 
 function renderBars(){
   for (const g of ["A","B"]) {
     const list = inGroup(g).sort((a,b) => b.w-a.w);
-    $("cnt"+g).textContent = list.length + " cards";
+    $("cnt"+g).textContent = cardsN(list.length);
     const big = list.filter(c => c.w >= BIG), rest = list.filter(c => c.w < BIG);
     let h = "";
     for (const c of big)
       h += `<button type="button" class="seg" role="listitem" style="width:${(c.w/FULL*100).toFixed(3)}%" data-card="${c.id}" data-tip="<b>${esc(c.name)}</b><br>${where(c)}" aria-label="${esc(c.name)}, ${where(c)}"><span class="lab">${esc(c.name)}</span></button>`;
-    if (rest.length) h += `<button type="button" class="seg rest" role="listitem" style="width:${(sum(rest)/FULL*100).toFixed(3)}%" data-tip="<b>${rest.length} other cards</b><br>all the ordinary cards together" aria-label="${rest.length} other cards"><span class="lab">${rest.length} other cards</span></button>`;
+    if (rest.length) h += `<button type="button" class="seg rest" role="listitem" style="width:${(sum(rest)/FULL*100).toFixed(3)}%" data-tip="<b>${otherN(rest.length)}</b><br>todas as cartas comuns juntas" aria-label="${otherN(rest.length)}"><span class="lab">${otherN(rest.length)}</span></button>`;
     $("bar"+g).innerHTML = h;
-    $("big"+g).textContent = "Headline cards: " + list.slice(0,6).map(c => c.name).join(", ") + ".";
+    $("big"+g).textContent = "Cartas de destaque: " + list.slice(0,6).map(c => c.name).join(", ") + ".";
   }
   fitLabels();
 }
@@ -470,18 +476,18 @@ function renderGap(){
   const a = sum(A), b = sum(B), gap = Math.abs(a-b), pool = a+b, share = pool ? gap/pool : 0;
   const n = CARDS.filter(c => marked(c.id)).length;
   let line;
-  if (!n) line = `<strong>The groups are balanced:</strong> 114 cards each and the same overall weight.`;
-  else if (share < 0.02) line = `<strong>The groups are still about level</strong> with the marked cards taken out.`;
+  if (!n) line = `<strong>Os grupos estão equilibrados:</strong> 114 cartas para cada lado e o mesmo peso no total.`;
+  else if (share < 0.02) line = `<strong>Os grupos continuam praticamente no mesmo nível</strong> depois de tirar as cartas marcadas.`;
   else {
     const hi = a > b ? "A" : "B", lo = a > b ? "B" : "A", from = a > b ? A : B;
-    line = `<strong>Group ${hi} is now ${share < 0.06 ? "slightly" : "clearly"} heavier</strong> with the marked cards taken out.`;
+    line = `<strong>O Grupo ${hi} agora está ${share < 0.06 ? "um pouco" : "bem"} mais pesado</strong> depois de tirar as cartas marcadas.`;
     let best = null;
     for (const c of from) { const left = Math.abs(gap - 2*c.w); if (left < gap && (!best || left < best.left)) best = {c, left}; }
     if (best) line += best.left/pool < 0.02
-      ? ` Moving ${esc(best.c.name)} (${where(best.c)}) from Group ${hi} to Group ${lo} would bring them level again.`
-      : ` Moving ${esc(best.c.name)} (${where(best.c)}) from Group ${hi} to Group ${lo} would close part of the gap, and more than one card would need to move.`;
+      ? ` Mover ${esc(best.c.name)} (${where(best.c)}) do Grupo ${hi} para o Grupo ${lo} deixaria os dois no mesmo nível de novo.`
+      : ` Mover ${esc(best.c.name)} (${where(best.c)}) do Grupo ${hi} para o Grupo ${lo} fecharia parte da diferença, mas seria preciso mover mais de uma carta.`;
   }
-  if (n) line += ` <span class="muted">${n} card${n>1?"s":""} marked as added later.</span>`;
+  if (n) line += ` <span class="muted">${n === 1 ? "1 carta marcada" : n + " cartas marcadas"} como ${n === 1 ? "adicionada" : "adicionadas"} depois.</span>`;
   $("gapLine").innerHTML = line;
   $("copyBtn").hidden = !n;
   if (!n) $("copyMsg").textContent = "";
@@ -497,10 +503,10 @@ function renderTable(){
       h += `<tr class="tier"><td><span class="sym">${sym}</span> ${tl}</td>${cell(ft("A"))}${cell(ft("B"))}</tr>`;
     }
   }
-  h += `<tr class="all"><td>All cards</td>${cell(inGroup("A"))}${cell(inGroup("B"))}</tr>`;
+  h += `<tr class="all"><td>Todas as cartas</td>${cell(inGroup("A"))}${cell(inGroup("B"))}</tr>`;
   $("cmpBody").innerHTML = h;
 }
-function tileLabel(c){ return `${c.name}, ${setName(c.set)} ${c.num} of ${setSize(c.set)}, ${c.tier}${kind(c)==="non-holo" ? ", non-holo" : ""}${marked(c.id) ? ", marked as added later" : ""}`; }
+function tileLabel(c){ return `${c.name}, ${setName(c.set)} ${c.num} de ${setSize(c.set)}, ${TIER_LABEL[c.tier]}${kind(c)==="non-holo" ? ", não holo" : ""}${marked(c.id) ? ", marcada como adicionada depois" : ""}`; }
 function buildLists(){
   for (const g of ["A","B"]) {
     let h = "";
@@ -513,7 +519,7 @@ function buildLists(){
 <span class="shot"><img src="${CARD_IMG[c.id]}" width="240" height="330" alt="" loading="lazy" decoding="async"></span>
 <span class="body"><span class="r1"><span>${c.num}/${size}</span><span>${SYM[c.tier]}</span></span>
 <span class="nm">${esc(c.name)}</span>
-<span class="r3">${kind(c) || (c.cat!=="Pokemon" ? c.cat.toLowerCase() : "")}</span></span></button>`;
+<span class="r3">${kind(c) ? kindName(c) : (c.cat!=="Pokemon" ? CAT_LABEL[c.cat] : "")}</span></span></button>`;
       h += `</div></div>`;
     }
     $("list"+g).innerHTML = h;
@@ -531,21 +537,21 @@ function patchTiles(){
   }
   for (const el of document.querySelectorAll("[data-count]")) {
     const [g, s] = el.dataset.count.split("-");
-    el.textContent = inGroup(g).filter(c => c.set===s).length + " cards";
+    el.textContent = cardsN(inGroup(g).filter(c => c.set===s).length);
   }
 }
 function renderAll(){ renderBars(); renderGap(); renderTable(); patchTiles(); }
 
 const NOTES = {
-  local: "Marks are kept on this device only. Use the copy button to send your list.",
-  shared: "Marks are saved on this page, so everyone who opens it sees the same list.",
-  readonly: "You can see the marks saved on this page, but this account cannot save new ones. Yours stay on this device, so use the copy button to send them.",
-  slow: "The saved marks cannot be reached right now, so this list may be out of date."
+  local: "As marcações ficam só neste dispositivo. Use o botão de copiar para enviar sua lista.",
+  shared: "As marcações são salvas nesta página, então todos que a abrirem veem a mesma lista.",
+  readonly: "Você pode ver as marcações salvas nesta página, mas esta conta não pode salvar novas. As suas ficam neste dispositivo; use o botão de copiar para enviá-las.",
+  slow: "Não foi possível acessar as marcações salvas agora, então esta lista pode estar desatualizada."
 };
 function setNote(k){ $("saveNote").textContent = NOTES[k]; }
 function saveLocal(){ try { localStorage.setItem(KEY, JSON.stringify({local: [...local], sort})); } catch (e) {} }
 function toggleLocal(id){
-  if (shared.has(id)) { $("copyMsg").textContent = "That mark is saved on the page and cannot be changed from this account."; return; }
+  if (shared.has(id)) { $("copyMsg").textContent = "Essa marcação está salva na página e não pode ser alterada por esta conta."; return; }
   local.has(id) ? local.delete(id) : local.add(id);
   saveLocal();
 }
@@ -590,10 +596,10 @@ document.querySelector(".cols").addEventListener("click", e => { const t = e.tar
 $("sortNum").addEventListener("click", () => { sort = "num"; saveLocal(); buildLists(); });
 $("sortVal").addEventListener("click", () => { sort = "val"; saveLocal(); buildLists(); });
 $("copyBtn").addEventListener("click", async () => {
-  const lines = CARDS.filter(c => marked(c.id)).map(c => `Group ${c.g}: ${setName(c.set)} ${c.num}/${setSize(c.set)} ${c.name}${kind(c) ? " (" + kind(c) + ")" : ""}`);
-  const text = "Cards added to the collection later:\n" + lines.join("\n");
-  try { await navigator.clipboard.writeText(text); $("copyMsg").textContent = "Copied. Paste it into a message."; }
-  catch (e) { $("copyMsg").textContent = "Copying is blocked here. Write down the marked cards from the list instead."; }
+  const lines = CARDS.filter(c => marked(c.id)).map(c => `Grupo ${c.g}: ${setName(c.set)} ${c.num}/${setSize(c.set)} ${c.name}${kind(c) ? " (" + kindName(c) + ")" : ""}`);
+  const text = "Cartas adicionadas à coleção depois:\n" + lines.join("\n");
+  try { await navigator.clipboard.writeText(text); $("copyMsg").textContent = "Copiado. Cole em uma mensagem."; }
+  catch (e) { $("copyMsg").textContent = "Não foi possível copiar aqui. Anote as cartas marcadas nesta lista."; }
 });
 
 const tip = $("tip");

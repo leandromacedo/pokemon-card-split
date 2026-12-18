@@ -1,6 +1,6 @@
 # Pokémon card split
 
-A one-page checklist for a 228-card Base Set, Jungle and Fossil collection split into two balanced groups of 114 cards, with a card picture on every card.
+A one-page checklist for a 228-card Base Set, Jungle and Fossil collection split into two balanced groups of 114 cards, with a card picture on every card. The page is in Brazilian Portuguese.
 
 **Live:** <https://leandromacedo.github.io/pokemon-card-split/>
 
